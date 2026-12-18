@@ -35,7 +35,7 @@ public abstract class LargeFireballMixin extends Projectile implements FireballA
         if (mob instanceof Ghast) this.shotByGhast = true;
     }
 
-    @WrapOperation(method = "onHit", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/gamerules/GameRules;get(Lnet/minecraft/world/level/gamerules/GameRule;)Ljava/lang/Object;"))
+    @WrapOperation(method = "explode", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/gamerules/GameRules;get(Lnet/minecraft/world/level/gamerules/GameRule;)Ljava/lang/Object;"))
     private Object redirectGameruleValueGet(GameRules instance, GameRule<Boolean> gameRule, Operation<Boolean> original) {
         if (gameRule == GameRules.MOB_GRIEFING && shotByGhast)
             return original.call(instance, MobExplosionGriefingGamerule.GHAST_GRIEFING) && original.call(instance, GameRules.MOB_GRIEFING);
